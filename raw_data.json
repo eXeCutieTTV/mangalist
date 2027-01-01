@@ -799,7 +799,7 @@
                 "cover_characters": [
                     "Miyako Saitou"
                 ],
-                "img": "images/no_image_available.png",
+                "img": "",
                 "price": "10 €",
                 "date_bought": ""
             },
@@ -864,7 +864,7 @@
                     "Ai Hoshino",
                     "Ruby Hoshino"
                 ],
-                "img": "images/no_image_available.png",
+                "img": "",
                 "price": "10 €",
                 "date_bought": ""
             },
@@ -929,7 +929,7 @@
                     "Akane Kurokawa",
                     "Kana Arima"
                 ],
-                "img": "images/no_image_available.png",
+                "img": "",
                 "price": "10 €",
                 "date_bought": ""
             }
@@ -14796,7 +14796,7 @@
                 ],
                 "chapters": {},
                 "cover_characters": [],
-                "img": "images/no_image_available.png",
+                "img": "",
                 "price": "10 €",
                 "date_bought": ""
             }
@@ -16699,7 +16699,7 @@
                     ]
                 },
                 "cover_characters": [],
-                "img": "images/no_image_available.png",
+                "img": "",
                 "price": "10 €",
                 "date_bought": ""
             }
@@ -32092,7 +32092,7 @@
                 "cover_characters": [
                     "Famine Devil"
                 ],
-                "img": "images/no_image_available.png",
+                "img": "",
                 "price": "10 €",
                 "date_bought": ""
             },
@@ -32167,7 +32167,7 @@
                     "Asa Mitaka",
                     "Yoru"
                 ],
-                "img": "images/no_image_available.png",
+                "img": "",
                 "price": "10 €",
                 "date_bought": ""
             },
@@ -32241,7 +32241,7 @@
                 "cover_characters": [
                     "Pochita"
                 ],
-                "img": "images/no_image_available.png",
+                "img": "",
                 "price": "10 €",
                 "date_bought": ""
             }
@@ -43419,7 +43419,7 @@
                     "Momo Ayase",
                     "Count Saint-Germain"
                 ],
-                "img": "images/no_image_available.png",
+                "img": "",
                 "price": "10 €",
                 "date_bought": ""
             },
@@ -43479,7 +43479,7 @@
                     "Seiko Ayase",
                     "Momo Ayase"
                 ],
-                "img": "images/no_image_available.png",
+                "img": "",
                 "price": "10 €",
                 "date_bought": ""
             },
@@ -43540,7 +43540,7 @@
                     "Seiko Ayase",
                     "Mai Kawabanga"
                 ],
-                "img": "images/no_image_available.png",
+                "img": "",
                 "price": "10 €",
                 "date_bought": ""
             }
