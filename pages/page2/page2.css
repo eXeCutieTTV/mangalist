@@ -76,3 +76,31 @@
 #page2-wrapper {
     background-color: #703d3d;
 }
+
+.cover-popup {
+    padding: 0;
+    border: none;
+    background: transparent;
+    max-width: 90vw;
+    max-height: 90vh;
+    overflow: auto;
+    scrollbar-width: none;
+}
+
+.cover-popup::backdrop {
+    background: rgba(0, 0, 0, 0.8);
+}
+
+.cover-popup img {
+    display: block;
+    max-width: 90vw;
+    max-height: 90vh;
+    cursor: zoom-in;
+}
+
+.cover-popup img.zoomed {
+    max-width: none;
+    max-height: none;
+    height: 180vh;
+    cursor: zoom-out;
+}

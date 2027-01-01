@@ -12,8 +12,6 @@ async function page2() {
     const repoOwner = "eXeCutieTTV";
     const repoName = "mangalist";
     const token = (localStorage.getItem("mangalist_token") || "").trim();
-    // Update this fallback file manually when you want to pin a newer preset.
-    const fallbackOwnMapPath = ["generated/generated_1793460856907.json", new Date(1793460856907)];
 
     function buildDefaultOwnMap(entryMap) {
         const defaults = {};
@@ -39,46 +37,61 @@ async function page2() {
         return merged;
     }
 
-    async function updateJSON() {
-        if (!token) {
-            alert("No PAT found in localStorage, so updates are disabled.");
-            return;
-        }
-        const timestamp = Date.now();
-        const filename = `generated_${timestamp}.json`;
+    const referencePath = "dynamic_data_reference.json"; // change if it's inside a folder
 
-        function toBase64(str) {
-            const utf8 = new TextEncoder().encode(str);
-            let binary = "";
-            utf8.forEach(byte => binary += String.fromCharCode(byte));
-            return btoa(binary);
-        }
+    function toBase64(str) {
+        const utf8 = new TextEncoder().encode(str);
+        let binary = "";
+        utf8.forEach(byte => binary += String.fromCharCode(byte));
+        return btoa(binary);
+    }
 
-        const content = JSON.stringify(own_bool_map, null, 2);
-
-        const apiUrl = `https://api.github.com/repos/${repoOwner}/${repoName}/contents/${folder}/${filename}`;
-
-        const encodedContent = toBase64(content);
-
-        const response = await fetch(apiUrl, {
+    // creates a file on GitHub, or overwrites it if you give its "sha"
+    async function putFile(path, data, message, sha) {
+        const response = await fetch(`https://api.github.com/repos/${repoOwner}/${repoName}/contents/${path}`, {
             method: "PUT",
             headers: {
                 "Authorization": `Bearer ${token}`,
                 "Content-Type": "application/json"
             },
             body: JSON.stringify({
-                message: `Add ${filename}`,
-                content: encodedContent
+                message: message,
+                content: toBase64(JSON.stringify(data, null, 2)),
+                sha: sha
             })
         });
 
         const result = await response.json();
         console.log(result);
+        if (!response.ok) throw new Error(result.message);
+    }
 
-        if (response.ok) {
+    async function updateJSON() {
+        if (!token) {
+            alert("No PAT found in localStorage, so updates are disabled.");
+            return;
+        }
+        const filename = `generated_${Date.now()}.json`;
+        const newPath = `${folder}/${filename}`;
+
+        try {
+            // 1. create the new file
+            await putFile(newPath, own_bool_map, `Add ${filename}`);
+
+            // 2. get the sha of the reference file
+            const current = await fetch(`https://api.github.com/repos/${repoOwner}/${repoName}/contents/${referencePath}`, {
+                headers: { "Authorization": `Bearer ${token}` },
+                cache: "no-store"
+            });
+            if (!current.ok) throw new Error(`Could not find ${referencePath}`);
+            const { sha } = await current.json();
+
+            // 3. overwrite it with the new path
+            await putFile(referencePath, [newPath], `Point to ${filename}`, sha);
+
             alert(`File ${filename} pushed to GitHub`);
-        } else {
-            alert("Error: " + result.message);
+        } catch (error) {
+            alert("Error: " + error.message);
         }
     }
     async function getNewestFile() {
@@ -143,17 +156,17 @@ async function page2() {
     }
 
     async function getFallbackOwnMap() {
-        const fallbackResponse = await fetch(fallbackOwnMapPath[0]);
-        if (!fallbackResponse.ok) {
-            throw new Error(`Fallback JSON fetch failed: ${fallbackResponse.status}`);
+        const array = await (await fetch(referencePath, { cache: "no-store" })).json();
+        const response = await fetch(array[0]);
+        if (!response.ok) {
+            throw new Error(`Fallback JSON fetch failed: ${response.status}`);
         }
-        const fallbackJson = await fallbackResponse.json();
-        return { name: fallbackOwnMapPath[0], data: fallbackJson };
+        return { name: array[0], data: await response.json() };
     }
 
     async function loadOwnMap() {
         if (!token) {
-            alert("No PAT token found in localStorage. Using preset JSON; data may be out of date. Current file from: \n" + fallbackOwnMapPath[1]);
+            alert("No PAT token found in localStorage. Using preset JSON; data may be out of date.");
             return getFallbackOwnMap();
         }
 
@@ -178,7 +191,7 @@ async function page2() {
     const own_bool_map = mergeOwnMap(newEntry, loadedOwnMap.data);
     const fileName = loadedOwnMap.name;
     console.log(`JSON parsed from file: \n${fileName}`, own_bool_map);
-    console.log(`JSON from: \n${new Date(Number(fileName.replace("generated_", "").replace(".json", "").trim()))}`);
+    console.log("JSON from:", new Date(Number(fileName.match(/\d+/)?.[0])));
     console.log(`JSON parsed from static file:`, newEntry);
 
     const entryMap = newEntry;
@@ -331,7 +344,16 @@ async function page2() {
                     }
                     <div style="display:flex;margin-bottom:15px;">
                         <div>
-                            <img src="${volData.img}" alt="Volume ${volNum} cover" style="width:auto; height:300px; display:block; border-radius:5px;">
+                            <img src="${volData.img}" alt="Volume ${volNum} cover"
+                                style="width:auto; height:300px; display:block; border-radius:5px; cursor:zoom-in;"
+                                onclick="this.nextElementSibling.showModal()">
+
+                            <dialog class="cover-popup"
+                                    onclick="if (event.target === this) this.close()"
+                                    onclose="this.firstElementChild.classList.remove('zoomed')">
+                                <img src="${volData.img}" alt="Volume ${volNum} cover, enlarged"
+                                    onclick="this.classList.toggle('zoomed')">
+                            </dialog>
                         </div>
                         <div>
                             <ul style="margin: 0; overflow-y: auto; max-height: 300px; scrollbar-width: none;">
