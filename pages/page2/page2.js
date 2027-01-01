@@ -11,6 +11,15 @@ async function page2() {
 
     const entryMap = await (await fetch("raw_data.json")).json();
 
+    // if any image fails to load, show the placeholder instead
+    document.addEventListener("error", event => {
+        const img = event.target;
+        if (img.tagName !== "IMG" || img.dataset.fallback) return;
+
+        img.dataset.fallback = "true";
+        img.src = "images/no_image_available.png";
+    }, true);
+    
     //vv GitHub
     // every call to GitHub goes through this
     async function github(path, options = {}) {
@@ -232,7 +241,8 @@ async function page2() {
                 </div>
             </div>
             <div class="page2-series-gallery"
-                 style="display: flex; gap: 10px; overflow-x: auto; padding: 10px; margin-bottom: 20px;"></div>
+                 style="display: flex; gap: 10px; overflow-x: auto; padding: 10px; margin-bottom: 20px;">
+            </div>
         `;
 
         const headerWrap = series.querySelector(".page2-series-header-wrap");
