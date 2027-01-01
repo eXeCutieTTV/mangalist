@@ -179,7 +179,7 @@ async function page2() {
             </div>
 
             ${info("Released", volData.date_release[1])}
-            ${info("Price", volData.price[0]+" dkk")}
+            ${info("Price", volData.price[0] + " dkk")}
             ${info("Pages", volData.pages[0])}
             ${info("ISBN", volData.ISBN[0])}
         `;
