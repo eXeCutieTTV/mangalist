@@ -10232,6 +10232,246 @@
                 "img": "images/one-piece/vol_113.png",
                 "price": "10 €",
                 "date_bought": ""
+            },
+            "114": {
+                "title": [
+                    "The God Valley Incident",
+                    "ゴッドバレー事件"
+                ],
+                "date_release": [
+                    "March 2, 2027",
+                    "March 4, 2026"
+                ],
+                "pages": [
+                    "216",
+                    "224"
+                ],
+                "ISBN": [
+                    "978-1-9747-7159-2",
+                    "978-4-08-885019-1"
+                ],
+                "chapters": {
+                    "1156": [
+                        "Idols",
+                        "アイドル"
+                    ],
+                    "1157": [
+                        "Legendary Bar",
+                        "伝説のBAR（バー）"
+                    ],
+                    "1158": [
+                        "Rocks vs. Harald",
+                        "ロックスvs.（バーサス）ハラルド"
+                    ],
+                    "1159": [
+                        "The Island of Fate",
+                        "運命の島"
+                    ],
+                    "1160": [
+                        "The God Valley Incident",
+                        "ゴッドバレー事件"
+                    ],
+                    "1161": [
+                        "A Song of Love Bound Under a Hail of Arrows",
+                        "矢の雨をしのいで結ぶ恋の詩"
+                    ],
+                    "1162": [
+                        "God Valley Battle Royale",
+                        "G（ゴッド）・V（バレー）・B（バトル）・R（ロワイヤル）"
+                    ],
+                    "1163": [
+                        "Promise",
+                        "約束"
+                    ],
+                    "1164": [
+                        "Davy Blood",
+                        "デービーの血"
+                    ],
+                    "1165": [
+                        "Reverberations",
+                        "残響"
+                    ],
+                    "1166": [
+                        "New Stories",
+                        "新しい物語"
+                    ]
+                },
+                "cover_characters": [
+                    "Rocks D. Xebec",
+                    "Gloriosa",
+                    "Streusen",
+                    "Shiki",
+                    "John",
+                    "Ochoku",
+                    "Marlon",
+                    "Kyo",
+                    "Kaidou",
+                    "Edward Newgate",
+                    "Charlotte Linlin",
+                    "Prometheus",
+                    "Napoleon",
+                    "Ganzui",
+                    "Barbel"
+                ],
+                "img": "images/one-piece/vol_114.png",
+                "owned": true,
+                "prise": "10 €",
+                "date_bought": ""
+            },
+            "115": {
+                "title": [
+                    "The Strongest Thing in the World",
+                    "せかいで1ばんつよいもの"
+                ],
+                "date_release": [
+                    "July 20, 2027",
+                    "July 3, 2026"
+                ],
+                "pages": [
+                    "248",
+                    "248"
+                ],
+                "ISBN": [
+                    "978-1-9747-7458-6",
+                    "978-4-08-885130-3"
+                ],
+                "chapters": {
+                    "1167": [
+                        "Ida's Sons",
+                        "イーダの息子"
+                    ],
+                    "1168": [
+                        "The Snows of Elbaph",
+                        "エルバフの雪"
+                    ],
+                    "1169": [
+                        "My Death Cannot Come Soon Enough",
+                        "一刻も早く死ななくては"
+                    ],
+                    "1170": [
+                        "Contrary",
+                        "裏腹"
+                    ],
+                    "1171": [
+                        "Ragnir",
+                        "鉄雷（ラグニル）"
+                    ],
+                    "1172": [
+                        "The Elbaph I Dreamed Of",
+                        "おれの憧れたエルバフ"
+                    ],
+                    "1173": [
+                        "Warrior Generation",
+                        "戦士の世代"
+                    ],
+                    "1174": [
+                        "The Strongest Thing in the World",
+                        "せかいで1ばんつよいもの"
+                    ],
+                    "1175": [
+                        "Nidhöggr",
+                        "雷竜（ニーズホッグ）"
+                    ],
+                    "1176": [
+                        "With Pride",
+                        "誇り高く"
+                    ],
+                    "1177": [
+                        "Furious",
+                        "怒（イカ）り"
+                    ],
+                    "1178": [
+                        "Waking From a Nightmare",
+                        "醒めてゆく悪夢"
+                    ],
+                    "1179": [
+                        "Nerona Imu Descends",
+                        "ネロナ・イム降臨"
+                    ]
+                },
+                "cover_characters": [
+                    "Monkey D. Luffy",
+                    "Loki",
+                    "Ragnir",
+                    "Nerona Imu (through Manmayer Gunko)",
+                    "Manmayer Gunko (possessed)"
+                ],
+                "img": "images/one-piece/vol_115.png",
+                "owned": true,
+                "prise": "10 €",
+                "date_bought": ""
+            },
+            "116": {
+                "title": [
+                    "King of the World",
+                    "世界の王"
+                ],
+                "date_release": [
+                    "",
+                    "December 4, 2026"
+                ],
+                "pages": [
+                    "TBC",
+                    "216"
+                ],
+                "ISBN": [
+                    "",
+                    "978-4-08-885234-8"
+                ],
+                "chapters": {
+                    "1180": [
+                        "Omen",
+                        "魔気（オーメン）"
+                    ],
+                    "1181": [
+                        "God and Devil",
+                        "神と悪魔"
+                    ],
+                    "1182": [
+                        "Zaza",
+                        "ザザ"
+                    ],
+                    "1183": [
+                        "Good Morningyo",
+                        "グッドモー人魚"
+                    ],
+                    "1184": [
+                        "We're All Bones When We Die",
+                        "みんな死んだら骨だけ"
+                    ],
+                    "1185": [
+                        "Mindja Own Beeswax",
+                        "ほっときなはれ"
+                    ],
+                    "1186": [
+                        "One More Time",
+                        "もう一度"
+                    ],
+                    "1187": [
+                        "The Root of the Problem",
+                        "元凶"
+                    ],
+                    "1188": [
+                        "Bohu",
+                        "虚無（ボーフー）"
+                    ],
+                    "1189": [
+                        "King of the World",
+                        "世界の王"
+                    ],
+                    "1190": [
+                        "Those Whose Death Brings Celebration",
+                        "死んで喜ばれる者"
+                    ]
+                },
+                "cover_characters": [
+                    "Monkey D. Luffy",
+                    "Nerona Imu"
+                ],
+                "img": "images/one-piece/vol_116.png",
+                "owned": true,
+                "prise": "10 €",
+                "date_bought": ""
             }
         }
     },

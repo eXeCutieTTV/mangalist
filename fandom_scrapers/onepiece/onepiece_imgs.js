@@ -3,7 +3,7 @@ import fetch from "node-fetch"; // npm install node-fetch
 import path from "path";
 
 // Folder where you want to save images
-const folder = "volumes";
+const folder = "images/one-piece";
 
 // Create the folder if it doesn't exist
 if (!fs.existsSync(folder)) {
@@ -124,18 +124,36 @@ const volumeLinks = [
     "https://static.wikia.nocookie.net/onepiece/images/2/28/Volume_110.png/revision/latest?cb=20241021032630",
     "https://static.wikia.nocookie.net/onepiece/images/f/fb/Volume_111.png/revision/latest?cb=20250217030811",
     "https://static.wikia.nocookie.net/onepiece/images/d/d8/Volume_112.png/revision/latest?cb=20250726131401",
-    "https://static.wikia.nocookie.net/onepiece/images/8/80/Volume_113.png/revision/latest?cb=20251228004541"
+    "https://static.wikia.nocookie.net/onepiece/images/8/80/Volume_113.png/revision/latest?cb=20251228004541",
+    "https://static.wikia.nocookie.net/onepiece/images/5/52/Volume_114.png/revision/latest?cb=20260920220203",
+    "https://static.wikia.nocookie.net/onepiece/images/a/a9/Volume_115.png/revision/latest?cb=20260710204440",
+    "https://static.wikia.nocookie.net/onepiece/images/f/f7/Volume_116.png/revision/latest?cb=20261123035234"
 ];
 
+const headers = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    "Referer": "https://onepiece.fandom.com/",
+    "Accept": "image/png,image/*;q=0.8,*/*;q=0.5"
+};
+
 async function downloadImage(url, filename) {
+    const filepath = path.join(folder, filename);
+
+    // Skip images that are already saved
+    if (fs.existsSync(filepath)) {
+        console.log(`Skipped ${filename} (already exists)`);
+        return;
+    }
+
     try {
-        const res = await fetch(url);
+        // format=original asks for the PNG rather than a converted WebP
+        const res = await fetch(`${url}&format=original`, { headers });
         if (!res.ok) {
             console.error(`Failed to download ${url}: ${res.status}`);
             return;
         }
         const buffer = await res.arrayBuffer();
-        fs.writeFileSync(path.join(folder, filename), Buffer.from(buffer));
+        fs.writeFileSync(filepath, Buffer.from(buffer));
         console.log(`Downloaded ${filename}`);
     } catch (err) {
         console.error(`Error downloading ${url}: ${err.message}`);
@@ -144,8 +162,7 @@ async function downloadImage(url, filename) {
 
 (async () => {
     for (let i = 0; i < volumeLinks.length; i++) {
-        const url = volumeLinks[i];
         const filename = `vol_${String(i + 1).padStart(3, "0")}.png`;
-        await downloadImage(url, filename);
+        await downloadImage(volumeLinks[i], filename);
     }
 })();
