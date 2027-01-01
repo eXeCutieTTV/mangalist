@@ -19,7 +19,7 @@ async function page2() {
         img.dataset.fallback = "true";
         img.src = "images/no_image_available.png";
     }, true);
-    
+
     //vv GitHub
     // every call to GitHub goes through this
     async function github(path, options = {}) {
@@ -179,7 +179,7 @@ async function page2() {
             </div>
 
             ${info("Released", volData.date_release[1])}
-            ${info("Price", volData.price)}
+            ${info("Price", volData.price[0]+" dkk")}
             ${info("Pages", volData.pages[0])}
             ${info("ISBN", volData.ISBN[0])}
         `;
@@ -266,6 +266,25 @@ async function page2() {
 
         // clicking the header cycles through the filters
         header.addEventListener("click", () => setFilter((currentFilter + 1) % 3));
+
+        // tooltip: (total/owned/unowned) + price of the missing volumes
+        header.addEventListener("mouseenter", () => {
+            const total = Object.keys(volumes).length;
+            let owned = 0;
+            let cost = 0;
+
+            for (const [volNum, volData] of Object.entries(volumes)) {
+                if (ownMap[title][volNum]) {
+                    owned++;
+                } else {
+                    // price[0] is DKK; this picks out the number
+                    const number = String(volData.price?.[0]).match(/\d+([.,]\d+)?/);
+                    if (number) cost += Number(number[0].replace(",", "."));
+                }
+            }
+
+            header.title = `(${total}/${owned}/${total - owned}) - ${cost.toFixed(2)} DKK`;
+        });
 
         // hovering for 1 second opens the menu
         let hoverTimer;
