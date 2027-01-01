@@ -1,4 +1,8 @@
-function newTKN() { localStorage.mangalist_token = prompt("New pat_token"); }
+function newTKN() {
+    const newToken = (prompt("New pat_token") || "").trim();
+    if (newToken) localStorage.mangalist_token = newToken;
+    return newToken;
+}
 
 async function page2() {
     const repoUrl = "https://api.github.com/repos/eXeCutieTTV/mangalist/contents";
@@ -126,9 +130,9 @@ async function page2() {
     const modal = document.createElement("div");
     modal.id = "modal";
     modal.style.cssText = `display: none; position: fixed; z-index: 1000; inset: 0;
-        background: rgba(0,0,0,0.6); justify-content: center; align-items: center;`;
+        background: var(--bg6); justify-content: center; align-items: center;`;
     modal.innerHTML = `
-        <div style="position: relative; background: rgb(203 178 178); padding: 20px; width: 90%;
+        <div style="position: relative; background: var(--bg1); padding: 20px; width: 90%;
                     max-width: 600px; max-height: 80%; overflow-y: auto; border-radius: 10px;">
             <span id="modal-close" style="position: absolute; right: 15px; top: 10px;
                                           font-size: 28px; cursor: pointer;">&times;</span>
@@ -163,6 +167,8 @@ async function page2() {
             <h2 style="margin: 10px 0;">Volume ${volNum}</h2>
             <div style="margin-bottom: 15px;">${volumeTitles}</div>
 
+            <div id="modal-json" style="position: absolute;right: 50px;top: 16px;cursor: pointer;border: solid 1px black;border-radius: 5px;padding: 2px;background: var(--bg14);">JSON</div>
+            
             <div style="display: flex; margin-bottom: 15px;">
                 <div>
                     <img src="${volData.img}" alt="Volume ${volNum} cover"
@@ -183,6 +189,17 @@ async function page2() {
             ${info("Pages", volData.pages[0])}
             ${info("ISBN", volData.ISBN[0])}
         `;
+        modal.querySelector("#modal-json").onclick = () => {
+            const jsonWindow = window.open("", "_blank", "width=600,height=700");
+            if (!jsonWindow) return alert("The browser blocked the new window.");
+
+            const pre = jsonWindow.document.createElement("pre");
+            pre.textContent = JSON.stringify(volData, null, 2);
+            pre.style.whiteSpace = "pre-wrap";
+
+            jsonWindow.document.title = `${title} - Volume ${volNum}`;
+            jsonWindow.document.body.appendChild(pre);
+        };
         modal.style.display = "flex";
     }
     //^^ popup with volume info

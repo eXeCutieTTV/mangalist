@@ -1,9 +1,9 @@
 .volume-owned {
-    background-color: rgb(151, 228, 36);
+    background-color: var(--bg13);
 }
 
 .volume-not-owned {
-    background-color: rgb(221, 61, 61);
+    background-color: var(--bg12);
 }
 
 .page2-modal-footer {
@@ -17,7 +17,7 @@
     display: flex;
     flex-direction: row;
     margin-bottom: 10px;
-    background-color: rgb(124, 47, 47);
+    background-color: var(--bg11);
     border: 1px black solid
 }
 
@@ -40,10 +40,10 @@
     top: 100%;
     left: 0;
     margin-top: 6px;
-    background-color: #33333300;
+    background-color: var(--bg10);
     border: 0;
     border-radius: 6px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 4px 12px var(--bg9);
     display: none;
     z-index: 10;
     min-width: 160px;
@@ -57,7 +57,7 @@
     padding: 6px 10px;
     cursor: pointer;
     white-space: nowrap;
-    background-color: rgb(145, 105, 18);
+    background-color: var(--bg8);
     border-radius: 5px;
     margin-top: 3px;
     border: 0;
@@ -69,12 +69,12 @@
 
 .filter_entry {
     margin-top: 3px;
-    background-color: rgb(145, 105, 18);
+    background-color: var(--bg8);
     border-radius: 5px;
 }
 
 #page2-wrapper {
-    background-color: #703d3d;
+    background-color: var(--bg7);
 }
 
 .cover-popup {
@@ -88,7 +88,7 @@
 }
 
 .cover-popup::backdrop {
-    background: rgba(0, 0, 0, 0.8);
+    background: var(--bg6);
 }
 
 .cover-popup img {
